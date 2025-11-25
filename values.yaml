@@ -1,0 +1,112 @@
+affinity: {}
+akv:
+  auth:
+    mode: workloadIdentity
+    servicePrincipal:
+      clientId: ''
+      clientSecretSecretRef:
+        key: clientSecret
+        name: ''
+      clientSecretValue: ''
+    workloadIdentity:
+      userAssignedIdentityClientId: ''
+  enabled: false
+  name: my-key-vault-name
+  objects:
+    - objectName: api-token
+      objectType: secret
+      objectVersion: ''
+    - objectName: db-password
+      objectType: secret
+      objectVersion: ''
+  syncK8sSecret:
+    enabled: false
+    mappings:
+      - key: API_TOKEN
+        objectName: api-token
+      - key: DB_PASSWORD
+        objectName: db-password
+    name: device-secrets
+    type: Opaque
+  tenantId: <aad-tenant-guid>
+config:
+  device_id: example-device-id
+  device_name: example-device-name
+  enabled: true
+  extraEnv: []
+fullnameOverride: ''
+image:
+  pullPolicy: IfNotPresent
+  repository: quay.io/davclark/node-red
+  tag: 2
+livenessProbe:
+  httpGet:
+    path: /
+    port: 1880
+  initialDelaySeconds: 10
+  timeoutSeconds: 1
+nameOverride: ''
+nodeSelector: {}
+podSecurityContext: {}
+readinessProbe:
+  httpGet:
+    path: /
+    port: 1880
+  initialDelaySeconds: 5
+  timeoutSeconds: 1
+replicaCount: 1
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+route:
+  annotations: {}
+  enabled: true
+  host: ''
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+securityContext:
+  allowPrivilegeEscalation: false
+  runAsNonRoot: true
+service:
+  annotations: {}
+  port: 1880
+  targetPort: 1880
+  type: ClusterIP
+serviceAccount:
+  annotations: {}
+  create: true
+  name: ''
+storage:
+  createPV: true
+  mountPath: /data
+  pv:
+    accessModes:
+      - ReadWriteMany
+    capacity: 100Gi
+    mountOptions:
+      - vers=4.1
+      - rsize=1048576
+      - wsize=1048576
+      - hard
+      - timeo=600
+      - retrans=2
+    name: device-nfs-pv-2
+    nfs:
+      path: /data
+      server: 192.168.68.172
+    persistentVolumeReclaimPolicy: Retain
+  pvc:
+    accessModes:
+      - ReadWriteMany
+    create: true
+    name: device-data-2
+    size: 5Gi
+    storageClassName: ''
+  subPath: ''
+  useNfs: true
+tolerations: []
